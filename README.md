@@ -2,9 +2,15 @@
 
 查角色特质、经验路线和条件加成。选择文化、信仰礼仪或观察者，比较同一个特质在不同角色身上的效果。
 
-**[下载特质图鉴轻量版 HTML](https://github.com/apo-so/ck3-trait-atlas/releases/latest/download/CK3-Trait-Atlas.html)**　约 1.17 MiB　[版本记录](https://github.com/apo-so/ck3-trait-atlas/releases)
+| 下载 v0.1.1 | 大小 | 适合 |
+| --- | ---: | --- |
+| **[轻量版 HTML](https://github.com/apo-so/ck3-trait-atlas/releases/download/v0.1.1/CK3-Trait-Atlas.html)** | 1.17 MiB | 日常查阅，图片经过压缩 |
+| [完整版 HTML](https://github.com/apo-so/ck3-trait-atlas/releases/download/v0.1.1/CK3-Trait-Atlas-full.html) | 3.67 MiB | 保留较高画质，便于检查内嵌数据 |
+| [工程源码 ZIP](https://github.com/apo-so/ck3-trait-atlas/archive/refs/tags/v0.1.1.zip) | | 修改界面、重建双版、从本机游戏更新数据 |
 
-下载 `CK3-Trait-Atlas.html`，双击文件，用近期版本的 Edge 或 Chrome 打开。无需安装模组或启动游戏，断网也能使用。
+下载任意一份 HTML，双击后用近期版本的 Edge 或 Chrome 打开。两版的条目、条件、悬浮提示与试算功能相同，均可断网使用，无需安装模组或启动游戏。两版都不含实机截图。
+
+[发行页](https://github.com/apo-so/ck3-trait-atlas/releases/tag/v0.1.1) · [文件校验值](https://github.com/apo-so/ck3-trait-atlas/releases/download/v0.1.1/SHA256SUMS.txt) · [构建清单](https://github.com/apo-so/ck3-trait-atlas/releases/download/v0.1.1/build-manifest.json) · [保留的 v0.1.0](https://github.com/apo-so/ck3-trait-atlas/releases/tag/v0.1.0)
 
 收录 311 个特质条目。支持按名称与效果查找、调整经验、从效果行套用条件、撤销选择和并排对比。
 
@@ -18,11 +24,14 @@
 
 适用《十字军之王 III》简体中文原版 **Build 27144411**。图鉴不读取或修改存档。1066 年罗马礼的 7 项美德和 7 项罪恶保留该场景的实际读数。其他礼仪或自选组合按配置试算。个人信条、存档变化及同权重竞争可能影响实际结果。
 
-轻量版保留游戏图标和文字提示，使用压缩过的插画，不依赖截图文件夹。
+## 接手开发
 
-## 构建与反馈
+解压工程源码，在仓库根目录运行 `python build.py`，Windows 用户也可以双击 `build.cmd`。`dist/` 内会生成两份 HTML、构建清单和 SHA-256 校验值。使用仓库自带的数据重建只需要 Python 3.10 或更高版本。
 
-在仓库根目录运行 `python build.py`，Windows 用户也可以双击 `build.cmd`。玩家直接下载上方的 HTML 即可。[构建与数据更新说明](BUILDING.md)
+- [工程结构、构建、压缩与回归测试](BUILDING.md)
+- [读取本机游戏、检查差异和升级数据](DATA-UPDATES.md)
+
+v0.1.1 补齐了双版生成器、游戏文件读取工具与回归用例。轻量 HTML 与 v0.1.0 逐字节相同，旧版下载仍保留。
 
 [反馈问题](https://github.com/apo-so/ck3-trait-atlas/issues)时，请附上条目名称、游戏版本、所选条件以及实际与预期的差异。请勿附带隐私信息或完整存档。
 

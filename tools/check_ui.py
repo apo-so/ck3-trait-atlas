@@ -1,4 +1,5 @@
 """Optional checks for the actual offline HTML using Playwright."""
+
 import argparse
 import json
 from pathlib import Path
@@ -21,9 +22,11 @@ def run(page, uri, desktop):
     open_at(page, uri)
     if desktop:
         entries = page.locator("#list a.item")
-        expect(entries).to_have_count(311)
+        expect(entries).to_have_count(CFG["collections"]["A"])
         entries.last.scroll_into_view_if_needed()
-        page.wait_for_function("() => document.querySelector('#list a.item:last-of-type img')?.naturalWidth > 0")
+        page.wait_for_function(
+            "() => document.querySelector('#list a.item:last-of-type img')?.naturalWidth > 0"
+        )
         calm = page.locator("#list [data-trait=calm]")
         calm.click()
         page.mouse.move(1, 1)
@@ -56,10 +59,16 @@ def main():
             page = browser.new_page(viewport={"width": w, "height": h}, offline=True)
             page.set_default_timeout(9000)
             page.on("pageerror", lambda error: issues.append(str(error)))
-            page.on("console", lambda msg: issues.append(msg.text[:220]) if msg.type == "error" else None)
-            page.on("request", lambda req: issues.append(req.url[:180])
-                    if req.url.startswith(("http:", "https:")) or
-                    (req.url.startswith("file:") and req.resource_type != "document") else None)
+            page.on(
+                "console", lambda msg: issues.append(msg.text[:220]) if msg.type == "error" else None
+            )
+            page.on(
+                "request",
+                lambda req: issues.append(req.url[:180])
+                if req.url.startswith(("http:", "https:"))
+                or (req.url.startswith("file:") and req.resource_type != "document")
+                else None,
+            )
             run(page, uri, w > 800)
             expect(page.locator(".rawphoto, .galleryLink")).to_have_count(0)
             if issues:
