@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>CK3 特质图鉴 · 轻量版</title><style>{{STYLE}}</style></head><body>
+<div class="shell">
+<header><div class="brand"><div id="crest"></div><div><small>十字军之王 III</small><h1>特质图鉴</h1></div></div>
+<nav aria-label="查阅方式"><button data-nav="all" class="on">特质目录</button><button data-nav="effects">效果反查</button><button data-nav="cmp">并排对比 <span id="cmpCount"></span></button></nav>
+<div class="rightHead"><label>开局 <select id="year" aria-label="开局年份"><option>867</option><option selected>1066</option><option>1178</option></select></label><button data-action="help">数据说明</button></div></header>
+<div class="mobileBar"><button data-action="catalog">☰　目录</button><button id="where" data-action="detail"></button><button data-action="settings">角色条件</button></div>
+<div class="layout">
+<aside id="catalog" class="paper"><div class="bar"><h2 id="listName">特质目录</h2><small id="num"></small><button class="quiet" data-action="clear">重置</button></div>
+<div class="filters"><div class="search"><input type="search" placeholder="名称、效果、文化传统…" id="query" aria-label="搜索图鉴" autocomplete="off"></div><div class="pick">
+<select id="cat" aria-label="特质分类"></select><select id="cond" aria-label="筛选特性"></select></div>
+<div id="reverse"></div></div>
+<div id="list"></div></aside>
+<main id="detail"></main>
+<aside id="context" class="paper"></aside>
+</div>
+<footer>Crusader Kings III　·　Build 27144411　·　简体中文 <span>本机原版资料　/　离线查阅</span></footer>
+</div><dialog id="pop"><div class="bar"><h2 id="dlgName"></h2><button class="quiet" data-action="close">关闭　×</button></div><div id="dlg"></div></dialog>
+<button id="top" hidden data-action="top">↑ 返回顶部</button>
+<style>#opening{position:fixed;z-index:100000;inset:0;display:grid;place-content:center;text-align:center;background:#12232e;color:#ebce91;font:18px/1.7 "Microsoft YaHei UI",sans-serif;padding:24px}</style><div role="status" id="opening" aria-live="polite">正在打开特质图鉴…<noscript>请在浏览器中允许 JavaScript。</noscript></div><script id="reader-data" type="application/octet-stream">{{PACK}}</script>
+<script id="reader-art" type="application/json">{{ART}}</script>
+<script>{{APP}}</script></body></html>
