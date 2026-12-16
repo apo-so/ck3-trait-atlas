@@ -67,6 +67,22 @@ class Acceptance(unittest.TestCase):
         finally:
             save(path, before)
 
+    def test_build_label_follows_candidate_metadata(self):
+        from tools.pipeline import bind_game_build
+        label = "<footer>Build 1234</footer>"
+        previous = {"version": "v0.1.1", "game_build": 5678}
+        fresh = {"version": "v0.1.2", "game_build": 5678}
+        self.assertEqual(bind_game_build(label, previous), label)
+        self.assertEqual(bind_game_build(label, fresh), "<footer>Build 5678</footer>")
+        for key in ("file", "full_file"):
+            html = (self.dist / self.cfg[key]).read_text(encoding="utf8")
+            expected = str(self.cfg["game_build"])
+            self.assertIn("Build " + expected, html)
+            if self.cfg["has_special_view"]:
+                embedded = unpack(html)[0]["extra"]
+                self.assertIn("Build " + expected, embedded)
+                self.assertIn('const D={"build":"' + expected + '"', embedded)
+
     def test_missing_entry(self):
         data = load(self.stage / "data/atlas.json")
         data[self.group].pop(next(iter(data[self.group])))

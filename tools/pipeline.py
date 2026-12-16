@@ -51,12 +51,28 @@ def ensure(ok, reason):
         raise ValueError(reason)
 
 
+def bind_game_build(html, cfg, special=False):
+    """Keep v0.1.1 review copies reproducible; bind newer readers to the data build."""
+    if cfg["version"] in {"v0.1.0", "v0.1.1"}:
+        return html
+    number = str(cfg["game_build"])
+    ensure(number.isdecimal(), "Expected a numeric game build")
+    html, count = re.subn(r"(?<=Build )\d+", number, html)
+    ensure(count == 1, "Expected one reader build label")
+    if special:
+        html, count = re.subn(r'(?<=const D=\{"build":")\d+(?=")', number, html)
+        ensure(count == 1, "Expected one special-view build field")
+    return html
+
+
 def source(folder):
     folder = Path(folder)
     cfg = load(folder / "atlas.json")
     atlas = load(folder / "data/atlas.json")
     tips = load(folder / "data/tooltips.json") if cfg["has_special_view"] else None
     extra = read(folder / "src/special.html") if cfg["has_special_view"] else ""
+    if extra:
+        extra = bind_game_build(extra, cfg, special=True)
     packet = dict(data=atlas, images=load(folder / "data/icons.json"), extra=extra, tips=tips)
     artwork = load(folder / "assets/full.json")
     ensure(str(atlas["build"]) == str(cfg["game_build"]), "Build and game data disagree")
@@ -106,7 +122,7 @@ ART = '<script id="reader-art" type="application/json">'
 
 
 def render_full(folder, packet, assets):
-    html = read(ROOT / "src/page.html")
+    html = bind_game_build(read(ROOT / "src/page.html"), load(Path(folder) / "atlas.json"))
     html = replace_once(html, LITE_DATA, FULL_DATA)
     html = replace_once(html, " · 轻量版</title>", " · 完整版</title>")
     app = read(ROOT / "src/load-full.js") + read(ROOT / "src/app.js")

@@ -1,10 +1,10 @@
 {
- "file": "CK3-Trait-Atlas.html",
- "version": "v0.1.1",
- "game_build": 27144411,
- "collections": {
-  "A": 311
- },
- "has_special_view": false,
- "full_file": "CK3-Trait-Atlas-full.html"
+  "file": "CK3-Trait-Atlas.html",
+  "version": "v0.1.2",
+  "game_build": 27406151,
+  "collections": {
+    "A": 311
+  },
+  "has_special_view": false,
+  "full_file": "CK3-Trait-Atlas-full.html"
 }

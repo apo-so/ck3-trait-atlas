@@ -2,10 +2,10 @@
 
 ## 从干净源码生成两份离线页面
 
-下载 [v0.1.1 源码 ZIP](https://github.com/apo-so/ck3-trait-atlas/archive/refs/tags/v0.1.1.zip) 并解压，或从 GitHub 检出发行标签。以下命令都在仓库根目录执行。
+下载 [v0.1.2 源码 ZIP](https://github.com/apo-so/ck3-trait-atlas/archive/refs/tags/v0.1.2.zip) 并解压，或从 GitHub 检出发行标签。以下命令都在仓库根目录执行。
 
 ```sh
-git clone --branch v0.1.1 --depth 1 https://github.com/apo-so/ck3-trait-atlas.git
+git clone --branch v0.1.2 --depth 1 https://github.com/apo-so/ck3-trait-atlas.git
 cd ck3-trait-atlas
 python build.py
 python tools/check.py
@@ -54,6 +54,8 @@ python tools/compact.py dist/CK3-Trait-Atlas-full.html -o work/reencoded.html --
 ```
 
 默认使用本机 Chrome。已安装 Edge 可选 `--channel msedge`，也可先运行 `python -m playwright install chromium` 再选 `--channel chromium`。发布样本使用 Python 3.13.3 和 Pillow 12.3.0。不同 zlib 或浏览器编码器可能生成字节不同的压缩文件。核验发布文件请用同一发行页的 SHA-256，跨环境还应比对解包内容与实际页面。
+
+从 v0.1.2 起，构建程序按当前数据的 `game_build` 填写页面页脚。旧版候选仍按原格式校验。
 
 ## 回归测试
 
